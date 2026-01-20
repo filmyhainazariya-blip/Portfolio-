@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visual Storyteller & Editor Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        deepBlue: '#020617',
+                        gold: '#D6A757',
+                        cyan: '#00C2C7',
+                        emerald: '#1FAA59',
+                    },
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        body { 
+            background-color: #020617; 
+            color: #f8fafc; 
+            font-family: 'Outfit', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Glass Effect */
+        .glass-card {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.5);
+            transition: all 0.3s ease;
+        }
+        
+        .glass-card:hover {
+            border-color: rgba(214, 167, 87, 0.3);
+            transform: translateY(-5px);
+        }
+
+        /* Gradient Text */
+        .text-gradient {
+            background: linear-gradient(135deg, #D6A757 0%, #F9F9F9 50%, #D6A757 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% auto;
+        }
+
+        /* Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        
+        /* Tags Style */
+        .tag {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #94a3b8;
+        }
+        .tag:hover { background: rgba(0, 194, 199, 0.1); color: #00C2C7; border-color: #00C2C7; }
+    </style>
+</head>
+<body class="selection:bg-gold selection:text-deepBlue">
+
+    <!-- NAVBAR -->
+    <nav class="fixed w-full z-50 bg-[#020617]/90 backdrop-blur-lg border-b border-white/5 px-6 py-4 flex justify-between items-center transition-all duration-300">
+        <div class="text-xl font-black tracking-tighter text-gold flex items-center gap-2">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="text-cyan"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
+            PRO.EDITOR
+        </div>
+        
+        <div class="hidden md:flex gap-8 text-xs font-bold uppercase tracking-widest text-slate-400">
+            <a href="#about" class="hover:text-cyan transition-colors">About</a>
+            <a href="#work" class="hover:text-cyan transition-colors">Portfolio</a>
+            <a href="#rates" class="hover:text-cyan transition-colors">Rates</a>
+        </div>
+
+        <button id="menu-btn" class="md:hidden text-gold">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+    </nav>
+
+    <!-- MOBILE MENU -->
+    <div id="mobile-menu" class="fixed inset-0 bg-[#020617] z-40 hidden flex-col justify-center items-center gap-8 text-2xl font-black uppercase transition-all">
+        <a href="#about" class="text-white menu-link">About</a>
+        <a href="#work" class="text-gold menu-link">Portfolio</a>
+        <a href="#rates" class="text-cyan menu-link">Rates</a>
+        <button id="close-menu" class="absolute top-6 right-6 text-slate-500"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+    </div>
+
+    <!-- HERO SECTION -->
+    <header class="relative pt-40 pb-20 px-6 text-center max-w-5xl mx-auto">
+        <!-- Glows -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-cyan/10 rounded-full blur-[120px] -z-10 animate-pulse"></div>
+        
+        <div class="reveal inline-flex items-center gap-2 px-5 py-2 rounded-full bg-emerald/10 border border-emerald/20 text-emerald text-[10px] font-black uppercase tracking-[0.25em] mb-8">
+            <span class="w-2 h-2 rounded-full bg-emerald animate-pulse"></span> Open For Work
+        </div>
+        
+        <h1 class="reveal text-5xl md:text-8xl font-black text-white mb-6 leading-[0.9] tracking-tight">
+            VISUAL <br>
+            <span class="text-gradient drop-shadow-lg">STORYTELLER</span>
+        </h1>
+        
+        <p class="reveal text-slate-400 text-lg md:text-xl mb-12 max-w-2xl mx-auto leading-relaxed">
+            I bridge the gap between storytelling and VFX. I handle the complete creative pipeline—writing scripts/lyrics and executing clean, high-end motion graphics.
+        </p>
+
+        <div class="reveal flex flex-col sm:flex-row justify-center gap-5">
+            <a href="#work" class="bg-gold text-[#020617] px-10 py-4 rounded-xl font-bold hover:scale-105 transition-all flex items-center justify-center gap-2 shadow-[0_0_25px_rgba(214,167,87,0.3)]">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> 
+                See My Work
+            </a>
+            <a href="https://youtube.com/@exploreessenceoffcial" target="_blank" class="glass-card text-white px-10 py-4 rounded-xl font-bold hover:bg-white/5 transition-all flex items-center justify-center gap-2">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" fill="#ef4444"></polygon></svg>
+                My Channel
+            </a>
+        </div>
+    </header>
+
+    <!-- ABOUT & TOOLS SECTION (The Missing Part) -->
+    <section id="about" class="py-20 px-6 bg-[#050914] border-y border-white/5">
+        <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-10">
+            
+            <!-- WHO AM I CARD -->
+            <div class="reveal glass-card p-8 rounded-3xl">
+                <h2 class="text-2xl font-bold text-white mb-4">Who Am I?</h2>
+                <p class="text-slate-400 mb-6 leading-relaxed">
+                    Creative Video Editor & Scriptwriter focused on <b>high-retention</b> storytelling. I don't just cut clips; I build narratives.
+                </p>
+                <div class="flex flex-wrap gap-3">
+                    <span class="tag">Script / Lyrics</span>
+                    <span class="tag">Shorts / Reels</span>
+                    <span class="tag">Long-form Docs</span>
+                    <span class="tag">Motion Graphics</span>
+                </div>
+            </div>
+
+            <!-- TOOLS CARD -->
+            <div class="reveal glass-card p-8 rounded-3xl delay-100">
+                <h2 class="text-2xl font-bold text-white mb-4">My Tool Stack</h2>
+                <div class="space-y-4">
+                    <div class="flex items-center gap-4">
+                        <svg class="w-6 h-6 text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line></svg>
+                        <div>
+                            <h4 class="font-bold text-sm text-white">PC Editing</h4>
+                            <p class="text-xs text-slate-500">Wondershare Filmora (Grading, Heavy Timeline)</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <svg class="w-6 h-6 text-emerald" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"></path><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path></svg>
+                        <div>
+                            <h4 class="font-bold text-sm text-white">Mobile VFX</h4>
+                            <p class="text-xs text-slate-500">Alight Motion, Motion Ninja, CapCut</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- WORK SECTION -->
+    <section id="work" class="py-24 px-6 relative">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6 reveal">
+                <div>
+                    <h2 class="text-4xl font-black text-white mb-2 tracking-tight">FEATURED WORK</h2>
+                    <p class="text-slate-400 text-sm">Videos that drive results. Tap to play.</p>
+                </div>
+                
+                <div class="flex bg-[#0f172a] p-1.5 rounded-xl border border-white/10 overflow-x-auto">
+                    <button onclick="filterProjects('all')" class="filter-btn active px-6 py-2 rounded-lg text-[11px] font-bold uppercase tracking-widest transition-all text-black bg-cyan" data-filter="all">All</button>
+                    <button onclick="filterProjects('long')" class="filter-btn px-6 py-2 rounded-lg text-[11px] font-bold uppercase tracking-widest transition-all text-slate-500 hover:text-white" data-filter="long">YouTube</button>
+                    <button onclick="filterProjects('short')" class="filter-btn px-6 py-2 rounded-lg text-[11px] font-bold uppercase tracking-widest transition-all text-slate-500 hover:text-white" data-filter="short">Shorts</button>
+                    <button onclick="filterProjects('writing')" class="filter-btn px-6 py-2 rounded-lg text-[11px] font-bold uppercase tracking-widest transition-all text-slate-500 hover:text-white" data-filter="writing">Originals</button>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-10" id="project-grid">
+                
+                <!-- 1. YOUTUBE LONG -->
+                <div class="reveal project-item group glass-card rounded-[2rem] overflow-hidden flex flex-col hover:border-gold/30 transition-all duration-500" data-category="long">
+                    <div class="relative w-full aspect-video bg-black cursor-pointer overflow-hidden video-thumbnail" onclick="playVideo(this, 'https://www.youtube.com/embed/-ocPplPt0KM?autoplay=1')">
+                        <img src="https://img.youtube.com/vi/-ocPplPt0KM/maxresdefault.jpg" class="w-full h-full object-cover opacity-80">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="play-btn w-16 h-16 bg-gold/90 backdrop-blur rounded-full flex items-center justify-center shadow-[0_0_30px_rgba(214,167,87,0.5)]">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" class="text-black ml-1"><path d="M8 5v14l11-7z"/></svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-8 flex flex-col grow">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="text-xl font-bold text-white">Latest YouTube Work</h3>
+                            <span class="px-2 py-1 bg-gold/10 border border-gold/30 text-gold text-[10px] font-bold uppercase rounded">Script & Edit</span>
+                        </div>
+                        <p class="text-slate-400 text-sm mb-6 border-l-2 border-gold pl-4">Full production: Research, Scripting, and Visual Storytelling.</p>
+                        <a href="https://youtu.be/-ocPplPt0KM" target="_blank" class="mt-auto w-full py-3.5 rounded-xl bg-[#0B1C3F] border border-white/10 text-center text-xs font-bold uppercase hover:bg-gold hover:text-deepBlue transition-all">
+                            Watch on YouTube App
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 2. YOUTUBE LONG (VEDIC) -->
+                <div class="reveal project-item group glass-card rounded-[2rem] overflow-hidden flex flex-col hover:border-gold/30 transition-all duration-500 delay-100" data-category="long">
+                    <div class="relative w-full aspect-video bg-black cursor-pointer overflow-hidden video-thumbnail" onclick="playVideo(this, 'https://www.youtube.com/embed/Olqj5xVA324?autoplay=1')">
+                        <img src="https://img.youtube.com/vi/Olqj5xVA324/maxresdefault.jpg" class="w-full h-full object-cover opacity-80">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="play-btn w-16 h-16 bg-gold/90 backdrop-blur rounded-full flex items-center justify-center shadow-[0_0_30px_rgba(214,167,87,0.5)]">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" class="text-black ml-1"><path d="M8 5v14l11-7z"/></svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-8 flex flex-col grow">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="text-xl font-bold text-white">Vedic Wisdom Doc</h3>
+                            <span class="px-2 py-1 bg-gold/10 border border-gold/30 text-gold text-[10px] font-bold uppercase rounded">Script & Edit</span>
+                        </div>
+                        <p class="text-slate-400 text-sm mb-6 border-l-2 border-gold pl-4">Deep research driven content. Scripted by me.</p>
+                        <a href="https://youtu.be/Olqj5xVA324" target="_blank" class="mt-auto w-full py-3.5 rounded-xl bg-[#0B1C3F] border border-white/10 text-center text-xs font-bold uppercase hover:bg-gold hover:text-deepBlue transition-all">
+                            Watch on YouTube App
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 3. DRIVE SHORT (CLEAN VIDEO) -->
+                <div class="reveal project-item group glass-card rounded-[2rem] overflow-hidden flex flex-col hover:border-cyan/30 transition-all duration-500 delay-200" data-category="short">
+                    <div class="relative w-full aspect-[9/16] max-w-[280px] mx-auto mt-8 rounded-2xl border border-white/10 bg-black cursor-pointer overflow-hidden video-thumbnail" onclick="playVideo(this, 'https://drive.google.com/file/d/1c745m0KsGWRiU8AD3abj9IIU1aRzX-1s/preview')">
+                        <img src="https://images.unsplash.com/photo-1472214103451-9374bd1c798e?q=80&w=600&auto=format&fit=crop" class="w-full h-full object-cover opacity-80">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="play-btn w-16 h-16 bg-cyan/90 backdrop-blur rounded-full flex items-center justify-center shadow-[0_0_30px_rgba(0,194,199,0.5)]">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" class="text-black ml-1"><path d="M8 5v14l11-7z"/></svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-8 flex flex-col grow text-center">
+                        <h3 class="text-xl font-bold text-white mb-2">Clean Video Edit</h3>
+                        <p class="text-slate-400 text-sm mb-6">Vertical short optimized for engagement.</p>
+                        <a href="https://drive.google.com/file/d/1c745m0KsGWRiU8AD3abj9IIU1aRzX-1s/view" target="_blank" class="mt-auto w-full py-3.5 rounded-xl bg-[#0B1C3F] border border-cyan/30 text-center text-xs font-bold uppercase hover:bg-cyan hover:text-black transition-all flex items-center justify-center gap-2">
+                             Open in Drive (Smooth)
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 4. MOTION GRAPHICS -->
+                <div class="reveal project-item group glass-card rounded-[2rem] overflow-hidden flex flex-col hover:border-cyan/30 transition-all duration-500" data-category="long">
+                    <div class="relative w-full aspect-video bg-black cursor-pointer overflow-hidden video-thumbnail" onclick="playVideo(this, 'https://drive.google.com/file/d/1Z5ThuFtocjRt8XrKrVo1IeNW1pt0sBMz/preview')">
+                        <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover opacity-80">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="play-btn w-16 h-16 bg-cyan/90 backdrop-blur rounded-full flex items-center justify-center shadow-[0_0_30px_rgba(0,194,199,0.5)]">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" class="text-black ml-1"><path d="M8 5v14l11-7z"/></svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-8 flex flex-col grow">
+                        <h3 class="text-xl font-bold text-white mb-2">Motion Graphics</h3>
+                        <p class="text-slate-400 text-sm mb-6 border-l-2 border-cyan pl-4">Advanced VFX using Alight Motion & Ninja.</p>
+                        <a href="https://drive.google.com/file/d/1Z5ThuFtocjRt8XrKrVo1IeNW1pt0sBMz/view" target="_blank" class="mt-auto w-full py-3.5 rounded-xl bg-[#0B1C3F] border border-cyan/30 text-center text-xs font-bold uppercase hover:bg-cyan hover:text-black transition-all flex items-center justify-center gap-2">
+                             Open in Drive (Smooth)
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 5. SONG / WRITING -->
+                <div class="reveal project-item group glass-card rounded-[2rem] overflow-hidden flex flex-col hover:border-gold/30 transition-all duration-500 delay-100" data-category="writing">
+                    <div class="relative w-full aspect-video bg-black cursor-pointer overflow-hidden video-thumbnail" onclick="playVideo(this, 'https://drive.google.com/file/d/1aRjAcr4UED4C9_7irrrVcSgStpird_ib/preview')">
+                        <img src="https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover opacity-80">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="play-btn w-16 h-16 bg-gold/90 backdrop-blur rounded-full flex items-center justify-center shadow-[0_0_30px_rgba(214,167,87,0.5)]">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" class="text-black ml-1"><path d="M8 5v14l11-7z"/></svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-8 flex flex-col grow">
+                        <div class="flex justify-between items-center mb-2">
+                             <h3 class="text-xl font-bold text-white">Song Writing & Edit</h3>
+                             <span class="px-2 py-1 bg-gold/10 border border-gold/30 text-gold text-[10px] font-bold uppercase rounded">Original</span>
+                        </div>
+                        <p class="text-slate-400 text-sm mb-6 border-l-2 border-gold pl-4">Original Lyrics, Composition & Video Editing by me.</p>
+                        <a href="https://drive.google.com/file/d/1aRjAcr4UED4C9_7irrrVcSgStpird_ib/view" target="_blank" class="mt-auto w-full py-3.5 rounded-xl bg-[#0B1C3F] border border-gold/20 text-center text-xs font-bold uppercase hover:bg-gold hover:text-deepBlue transition-all flex items-center justify-center gap-2">
+                             Open in Drive (Smooth)
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- RATES & CONTACT SECTION (Merged & Enhanced) -->
+    <section id="rates" class="py-24 px-6 bg-[#050e21] border-t border-gold/10">
+        <div class="max-w-4xl mx-auto grid md:grid-cols-2 gap-8">
+            
+            <!-- PRICING CARD -->
+            <div class="reveal glass-card p-10 rounded-[2.5rem] relative overflow-hidden text-center group">
+                <div class="absolute top-0 left-0 w-full h-1 bg-gold group-hover:shadow-[0_0_30px_#D6A757] transition-shadow duration-500"></div>
+                <h2 class="text-gold font-bold uppercase tracking-widest text-xs mb-6">Rates</h2>
+                <div class="text-5xl font-black text-white mb-2 tracking-tighter">Rs 300 - 500</div>
+                <p class="text-slate-500 text-[10px] font-bold uppercase tracking-widest mb-6">Per Project / Monthly</p>
+                <div class="flex flex-wrap justify-center gap-2">
+                    <span class="tag">Negotiable</span>
+                    <span class="tag">Fast Delivery</span>
+                    <span class="tag">Test Edit</span>
+                </div>
+            </div>
+
+            <!-- CONTACT CARD -->
+            <div class="reveal glass-card p-10 rounded-[2.5rem] relative overflow-hidden text-center group delay-100">
+                <div class="absolute top-0 left-0 w-full h-1 bg-cyan group-hover:shadow-[0_0_30px_#00C2C7] transition-shadow duration-500"></div>
+                <h2 class="text-cyan font-bold uppercase tracking-widest text-xs mb-6">Start Now</h2>
+                <p class="text-slate-400 mb-8">Ready to grow your channel? Let's discuss your vision.</p>
+                <a href="mailto:vikasdarm@gmail.com" class="bg-cyan text-black py-4 px-8 rounded-xl font-bold hover:scale-105 transition-transform flex items-center justify-center gap-2 shadow-lg w-full">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg> Email Me
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <footer class="py-12 text-center text-slate-700 text-[10px] uppercase tracking-[0.4em]">
+        © 2026 Visual Storyteller
+    </footer>
+
+    <!-- LOGIC -->
+    <script>
+        // 1. Mobile Menu
+        const menuBtn = document.getElementById('menu-btn');
+        const closeMenu = document.getElementById('close-menu');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuLinks = document.querySelectorAll('.menu-link');
+
+        function toggleMenu() {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            if(isHidden) {
+                mobileMenu.classList.remove('hidden');
+                mobileMenu.classList.add('flex');
+            } else {
+                mobileMenu.classList.add('hidden');
+                mobileMenu.classList.remove('flex');
+            }
+        }
+
+        menuBtn.addEventListener('click', toggleMenu);
+        closeMenu.addEventListener('click', toggleMenu);
+        menuLinks.forEach(link => link.addEventListener('click', () => {
+             mobileMenu.classList.add('hidden');
+             mobileMenu.classList.remove('flex');
+        }));
+
+        // 2. Filtering
+        function filterProjects(category) {
+            const items = document.querySelectorAll('.project-item');
+            const btns = document.querySelectorAll('.filter-btn');
+
+            btns.forEach(btn => {
+                if(btn.getAttribute('data-filter') === category) {
+                    btn.classList.add('bg-cyan', 'text-black');
+                    btn.classList.remove('text-slate-500', 'hover:text-white');
+                } else {
+                    btn.classList.remove('bg-cyan', 'text-black');
+                    btn.classList.add('text-slate-500', 'hover:text-white');
+                }
+            });
+
+            items.forEach(item => {
+                const itemCat = item.getAttribute('data-category');
+                if (category === 'all' || itemCat === category || (category === 'long' && itemCat === 'writing')) {
+                    item.style.display = 'flex';
+                    item.classList.remove('active');
+                    void item.offsetWidth; 
+                    item.classList.add('active');
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // 3. Smart Video Player
+        function playVideo(element, url) {
+            element.innerHTML = `<iframe src="${url}" class="w-full h-full" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+        }
+
+        // 4. Reveal Animation
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
+
